@@ -50,6 +50,27 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: "pdf-latex-${{ matrix.engine }}", path: build/*.pdf }
 
+  pdfa:
+    name: thesis is PDF/A
+    needs: [typst, latex]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "pdf-*", path: pdf }
+      - name: Validate with veraPDF
+        run: |
+          status=0
+          # not LuaLaTeX: its output fails rule 6.2.11.5 (glyph widths), as the README says
+          for file in pdf/pdf-typst/thesis-typst.pdf pdf/pdf-latex-pdf/thesis-latex.pdf pdf/pdf-latex-xe/thesis-latex.pdf; do
+            if docker run --rm -v "$PWD:/data" verapdf/cli --flavour 2b --format text -v "/data/$file" > report.txt 2>&1; then
+              echo "::notice title=$file::valid PDF/A-2b"
+            else
+              status=1
+              echo "::error title=$file::$(tail -c 1500 report.txt | sed ':a;N;$!ba;s/\n/%0A/g')"
+            fi
+          done
+          exit $status
+
   marp:
     name: Marp
     runs-on: ubuntu-latest
@@ -63,7 +84,7 @@ jobs:
   release:
     name: publish PDFs
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [brand, typst, latex, marp]
+    needs: [brand, typst, latex, marp, pdfa]
     runs-on: ubuntu-latest
     permissions:
       contents: write
