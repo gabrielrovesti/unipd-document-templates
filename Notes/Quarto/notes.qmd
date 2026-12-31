@@ -1,0 +1,38 @@
+---
+title: "Metodi per l’analisi dei dati"
+subtitle: "Appunti delle lezioni"
+author: "Nome Cognome"
+date: 2027-01-15
+bibliography: refs.bib
+---
+
+## Il modello
+
+Cerchiamo la retta che minimizza la somma dei quadrati degli scarti [@stigler1981]:
+
+$$ \hat\beta = \operatorname*{arg\,min}_{\beta} \lVert y - X\beta \rVert^2 $$ {#eq-ols}
+
+::: {.callout-note title="Più formati, un solo sorgente"}
+`quarto render` produce pagina web, PDF e slide da questo file.
+:::
+
+## Implementazione
+
+```python
+def ols(X, y):
+    Q, R = np.linalg.qr(X)
+    return np.linalg.solve(R, Q.T @ y)
+```
+
+I blocchi `{python}` e `{r}` vengono anche eseguiti.
+
+## Confronto
+
+| Metodo            | Costo     | Quando usarlo             |
+|:------------------|:----------|:--------------------------|
+| Equazioni normali | $O(np^2)$ | Problemi ben condizionati |
+| QR                | $O(np^2)$ | Scelta predefinita        |
+
+: Metodi per la regressione lineare. {#tbl-metodi}
+
+La @tbl-metodi confronta i costi.
