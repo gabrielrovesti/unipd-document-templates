@@ -1,0 +1,2 @@
+/* The logo guidelines ask for at least 70 px; Quarto's default is smaller. */
+.reveal .slide-logo { height: 72px !important; max-height: none !important; width: auto !important; }

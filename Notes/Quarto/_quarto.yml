@@ -16,3 +16,4 @@ format:
     output-file: notes-slides.html
     embed-resources: true
     slide-number: true
+    css: slides.css
