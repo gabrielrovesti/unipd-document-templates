@@ -42,9 +42,10 @@
   \RequirePackage{libertinus}
 \fi
 \IfFileExists{inter.sty}{%
+  % under pdfLaTeX inter also replaces the serif family: keep ours
+  \let\unipd@rmdefault\rmdefault
   \RequirePackage{inter}%
-  % under pdfLaTeX inter also becomes the text font: put the serif back
-  \ifunipd@beamer\else\renewcommand{\familydefault}{\rmdefault}\fi
+  \let\rmdefault\unipd@rmdefault
   \ifPDFTeX\newcommand{\unipdsans}{\fontfamily{Inter-TLF}\selectfont}%
   \else\newfontfamily{\unipdsans}{Inter}[Ligatures=TeX,Extension=.otf,UprightFont=*-Regular,%
     BoldFont=*-SemiBold,ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic]\fi
