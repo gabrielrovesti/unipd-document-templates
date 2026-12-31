@@ -1,0 +1,3 @@
+themeSet: ./unipd.css
+html: true
+allowLocalFiles: true

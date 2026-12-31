@@ -1,0 +1,27 @@
+/* UniPD base stylesheet for web pages and HTML exports. */
+/* BEGIN TOKENS */
+:root {
+  --unipd-red: #B20E10;
+  --unipd-black: #000000;
+  --unipd-red-dark: #75000F;
+  --unipd-red-tint: #F8E8EC;
+  --unipd-ink: #1D1D1D;
+  --unipd-grey-dark: #4A4A49;
+  --unipd-grey: #6B6B6A;
+  --unipd-grey-line: #D2D2D1;
+  --unipd-grey-tint: #F5F5F5;
+}
+/* END TOKENS */
+body { font-family: Inter, Arial, sans-serif; line-height: 1.6; color: var(--unipd-ink); background: #fff; }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; }
+h1, h2 { color: var(--unipd-red); }
+h3, h4 { color: var(--unipd-grey-dark); }
+a { color: var(--unipd-red); text-underline-offset: 0.15em; }
+a:focus-visible { outline: 3px solid var(--unipd-red); outline-offset: 2px; }
+code, pre { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 0.9em; }
+pre { background: var(--unipd-grey-tint); border-left: 3px solid var(--unipd-grey-line); padding: 1em; overflow-x: auto; }
+blockquote { margin-inline: 0; padding: 0.2em 1em; border-left: 3px solid var(--unipd-red); background: var(--unipd-grey-tint); }
+table { border-collapse: collapse; border-top: 2px solid var(--unipd-red); }
+th { border-bottom: 1px solid var(--unipd-red); text-align: left; }
+th, td { padding: 0.45em 0.8em; }
+td { border-bottom: 1px solid var(--unipd-grey-line); }

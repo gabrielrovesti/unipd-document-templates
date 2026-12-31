@@ -1,0 +1,103 @@
+% Poster A0 verticale. Per un A1 cambia le dimensioni e riduci \postersize.
+\documentclass{extarticle}
+\usepackage[english,italian]{babel}
+\usepackage{unipd}
+\geometry{paperwidth=841mm,paperheight=1189mm,margin=42mm,headheight=0pt,headsep=0pt,footskip=0pt}
+\usepackage{multicol}
+\usepackage{anyfontsize}
+\graphicspath{{figures/}}
+
+\newcommand{\postersize}{\fontsize{46}{60}\selectfont}
+\pagestyle{empty}
+\setlength{\columnsep}{42mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.5em}
+\setlist{leftmargin=1.3em}
+
+\title{Un titolo che dice il risultato}
+\author{Nome Cognome, Nome Cognome}
+\department{Dipartimento di Ingegneria dell’informazione}
+\newcommand{\postercontact}{nome.cognome@unipd.it}
+\newcommand{\posterevent}{Nome del convegno, Padova 2027}
+
+\newenvironment{posterblock}[1]{%
+  {\unipdsans\fontsize{60}{72}\selectfont\bfseries\color{unipd-red}#1\par}%
+  \vspace{-.7em}{\color{unipd-red}\rule{\linewidth}{2pt}}\par}{\par\vspace{1em}}
+\newcommand{\posterkey}[1]{\colorbox{unipd-red}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+  \vspace{.5em}\unipdsans\fontsize{54}{68}\selectfont\bfseries\color{white}\raggedright#1\par\vspace{.5em}}}\par\vspace{1em}}
+\setlength{\fboxsep}{16mm}
+
+\makeatletter
+\newcommand{\posterhead}{%
+  \unipd@pdfmeta
+  \begin{tikzpicture}[remember picture,overlay]
+    \coordinate (a) at ([yshift=-250mm]current page.north west);
+    \unipdpanel{a}{current page.north east}
+    \node[anchor=north west,inner sep=0,unipd text,text=white,align=flush left,text width=740mm,font=\unipdsans]
+      at ([shift={(42mm,-36mm)}]current page.north west)
+      {\unipdlogo[62mm]{white}\par\vspace{22mm}
+       {\fontsize{108}{124}\selectfont\bfseries\@title\par}\vspace{12mm}
+       {\fontsize{46}{58}\selectfont\@author\par}\vspace{4mm}
+       {\fontsize{36}{46}\selectfont\unipd@department\par}};
+    \fill[unipd-grey-tint] (current page.south west) rectangle ([yshift=36mm]current page.south east);
+    \node[anchor=west,inner sep=0,font=\unipdsans\fontsize{30}{36}\selectfont,text=unipd-grey-dark]
+      at ([shift={(42mm,18mm)}]current page.south west) {\postercontact};
+    \node[anchor=east,inner sep=0,font=\unipdsans\fontsize{30}{36}\selectfont,text=unipd-grey-dark]
+      at ([shift={(-42mm,18mm)}]current page.south east) {\posterevent};
+  \end{tikzpicture}\par\vspace{242mm}}
+\makeatother
+
+\begin{document}
+\postersize
+\posterhead
+\begin{multicols}{2}
+\raggedright
+\posterkey{Scrivi qui, in una frase, ciò che chi passa deve ricordare.}
+
+\begin{posterblock}{Problema}
+  Che cosa non si sapeva, e perché conta. Tre o quattro righe bastano: il poster
+  avvia una conversazione, non sostituisce l’articolo.
+  \begin{itemize}
+    \item Prima osservazione
+    \item Seconda osservazione
+    \item Terza osservazione
+  \end{itemize}
+\end{posterblock}
+
+\begin{posterblock}{Metodo}
+  \includegraphics[width=\linewidth]{schema}
+
+  Il modello minimizza
+  \[ \mathcal{L}(\theta) = \frac1n \sum_{i=1}^n \bigl(y_i - f_\theta(x_i)\bigr)^2 + \lambda \lVert\theta\rVert^2. \]
+\end{posterblock}
+\columnbreak
+
+\begin{posterblock}{Risultati}
+  \begin{tabular}{@{}l@{\hspace{2em}}r@{\hspace{2em}}r@{}}
+    \toprule
+    Metodo & Accuratezza & Tempo (s) \\
+    \midrule
+    Riferimento & 0,71 & 12,4 \\
+    \textbf{Proposto} & \textbf{0,88} & \textbf{9,1} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{.6em}
+  \includegraphics[width=\linewidth]{results}
+
+  Descrivi la differenza principale e quanto è solida (dati di esempio).
+\end{posterblock}
+
+\begin{posterblock}{Conclusioni}
+  \begin{enumerate}
+    \item Primo risultato.
+    \item Secondo risultato.
+    \item Limite principale e prossimo passo.
+  \end{enumerate}
+\end{posterblock}
+
+\begin{posterblock}{Riferimenti}
+  N. Cognome, «Titolo dell’articolo», \emph{Rivista}, 2026.
+\end{posterblock}
+\end{multicols}
+\end{document}

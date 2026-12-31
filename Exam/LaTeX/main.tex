@@ -1,0 +1,46 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[english,italian]{babel}
+\usepackage{unipdexam}               % versione per gli studenti
+% \usepackage[solutions]{unipdexam}  % versione con le soluzioni
+\geometry{margin=22mm}
+\setlist[enumerate,1]{label=\alph*)}
+
+\title{Analisi matematica 1}
+\subtitle{Primo appello}
+\author{Durata: 2 ore}
+\date{25 gennaio 2027}
+\department{Dipartimento di Matematica «Tullio Levi-Civita»}
+
+\begin{document}
+\unipdmasthead
+\studentbox
+
+\begin{note}
+  Motiva ogni risposta. Non sono ammessi appunti né calcolatrici.
+\end{note}
+
+\begin{exercise}{8}[Limiti]
+  Calcola $\displaystyle\lim_{x\to 0} \frac{\sin(3x) - 3x}{x^3}$.
+\end{exercise}
+\begin{solution}{5cm}
+  Dallo sviluppo $\sin t = t - t^3/6 + o(t^3)$ con $t = 3x$ si ottiene $-27/6 = -9/2$.
+\end{solution}
+
+\begin{exercise}{10}[Integrali]
+  Considera $f(x) = x e^{-x}$.
+  \begin{enumerate}
+    \item Trova una primitiva di $f$.
+    \item Calcola $\int_0^\infty f(x)\,dx$.
+  \end{enumerate}
+\end{exercise}
+\begin{solution}{6cm}
+  Per parti, una primitiva è $-(x+1)e^{-x}$; l’integrale vale $1$.
+\end{solution}
+
+\begin{exercise}{12}[Serie]
+  Studia la convergenza di $\sum_{n=1}^\infty (-1)^n/\sqrt{n}$, semplice e assoluta.
+\end{exercise}
+\begin{solution}{6cm}
+  Converge per il criterio di Leibniz; non converge assolutamente, perché $\sum n^{-1/2}$ diverge.
+\end{solution}
+\end{document}

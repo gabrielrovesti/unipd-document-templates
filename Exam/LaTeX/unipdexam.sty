@@ -1,0 +1,37 @@
+% Exercises with points and optional solutions, on top of unipd.sty.
+% \usepackage[solutions]{unipdexam} prints the answers.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{unipdexam}[2026/12/31 UniPD exam sheets]
+\newif\ifunipdsolutions
+\DeclareOption{solutions}{\unipdsolutionstrue}
+\ProcessOptions\relax
+\RequirePackage{unipd}
+\RequirePackage{environ}
+\RequirePackage{tabularx}
+
+\newcounter{exercise}
+\newcounter{totalpoints}
+% \begin{exercise}{points}[title]
+\NewDocumentEnvironment{exercise}{m O{}}{%
+  \par\addvspace{1.6em}\refstepcounter{exercise}\addtocounter{totalpoints}{#1}%
+  \noindent{\unipdsans\bfseries\color{unipd-red}\iflanguage{italian}{Esercizio}{Exercise}
+    \theexercise\ifblank{#2}{}{ \textperiodcentered\ #2}}%
+  \hfill{\unipdsans\small\color{unipd-grey-dark}#1 \iflanguage{italian}{punti}{points}}%
+  \par\nopagebreak\smallskip\noindent\ignorespaces
+}{\par}
+
+% \begin{solution}{blank space on the student copy}
+\NewEnviron{solution}[1]{%
+  \ifunipdsolutions
+    \begin{tcolorbox}[unipd,title={\iflanguage{italian}{Soluzione}{Solution}}]\BODY\end{tcolorbox}%
+  \else\vspace{#1}\fi}
+
+\newcommand{\studentbox}{%
+  {\unipdsans\small\color{unipd-grey-dark}\noindent
+  \begin{tabularx}{\textwidth}{@{}X@{\hspace{8mm}}p{45mm}@{\hspace{8mm}}p{28mm}@{}}
+    \iflanguage{italian}{Nome e cognome}{Full name}: & \iflanguage{italian}{Matricola}{Student ID}: &
+    \iflanguage{italian}{Voto}{Grade}: \hfill /\,\ref{unipd:total}\\[2pt]
+    \arrayrulecolor{unipd-grey}\cmidrule(r{0pt}){1-1}\cmidrule(l{0pt}r{0pt}){2-2}\cmidrule(l{0pt}){3-3}
+  \end{tabularx}\par}\arrayrulecolor{unipd-red}\vspace{4mm}}
+\AtEndDocument{\addtocounter{totalpoints}{-1}\refstepcounter{totalpoints}\label{unipd:total}}
+\endinput

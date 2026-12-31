@@ -1,0 +1,43 @@
+% Per la stampa fronte-retro: twoside,openright al posto di oneside.
+\documentclass[a4paper,11pt,oneside]{book}
+\usepackage[english,italian]{babel} % l'ultima lingua è quella della tesi
+\usepackage{unipd}
+\geometry{margin=28mm,top=30mm}
+\graphicspath{{figures/}}
+
+\title{Titolo della tesi}
+\subtitle{Sottotitolo facoltativo}
+\author{Nome Cognome}
+\studentid{1234567}
+\supervisor{Prof. Nome Cognome}
+% \cosupervisor{Dott. Nome Cognome}
+\department{Dipartimento di Matematica «Tullio Levi-Civita»}
+\degree{Corso di laurea magistrale in Informatica}
+\academicyear{2026/2027}
+
+\begin{document}
+\frontmatter
+\unipdthesiscover
+
+\chapter{Sommario}
+Riassumi in una pagina il problema, il metodo, i risultati e le conclusioni.
+Il sommario si legge da solo: evita citazioni e sigle non spiegate.
+
+\chapter{Ringraziamenti}
+Ringrazia qui chi ti ha aiutato.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+\include{chapters/01-introduzione}
+\include{chapters/02-metodo}
+
+\appendix
+\include{chapters/a-dettagli}
+
+\backmatter
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

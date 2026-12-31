@@ -1,0 +1,91 @@
+% Beamer theme for the 2026 UniPD identity.  \usetheme{unipd}
+% Options: nosections (no divider slides), nologo.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeunipd}[2026/12/31 UniPD Beamer theme]
+\newif\ifunipd@sections\unipd@sectionstrue
+\newif\ifunipd@logo\unipd@logotrue
+\DeclareOptionBeamer{nosections}{\unipd@sectionsfalse}
+\DeclareOptionBeamer{nologo}{\unipd@logofalse}
+\ProcessOptionsBeamer
+\RequirePackage{unipd}
+\mode<presentation>
+
+\setbeamercolor{normal text}{fg=unipd-ink,bg=white}
+\setbeamercolor{structure}{fg=unipd-red}
+\setbeamercolor{alerted text}{fg=unipd-red}
+\setbeamercolor{frametitle}{fg=unipd-red,bg=}
+\setbeamercolor{block title}{fg=unipd-red,bg=unipd-grey-tint}
+\setbeamercolor{block body}{fg=unipd-ink,bg=unipd-grey-tint}
+\setbeamercolor{block title alerted}{fg=unipd-red,bg=unipd-red-tint}
+\setbeamercolor{block body alerted}{fg=unipd-ink,bg=unipd-red-tint}
+\setbeamercolor{block title example}{fg=unipd-grey-dark,bg=unipd-grey-tint}
+\setbeamercolor{block body example}{fg=unipd-ink,bg=unipd-grey-tint}
+\setbeamercolor{footline}{fg=unipd-grey}
+\setbeamercolor{section in toc}{fg=unipd-ink}
+\setbeamercolor{caption name}{fg=unipd-red}
+
+\setbeamerfont{normal text}{family=\unipdsans}
+\AtBeginDocument{\unipdsans\usebeamerfont{normal text}}
+\IfFileExists{inter.sty}{\ifPDFTeX\renewcommand{\sfdefault}{Inter-TLF}\else
+  \setsansfont{Inter}[Ligatures=TeX,Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,
+    ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic]\fi}{}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+\setbeamerfont{footline}{size=\scriptsize}
+
+\setbeamersize{text margin left=10mm,text margin right=10mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{itemize item}{\raisebox{.15ex}{\footnotesize\textbullet}}
+\setbeamertemplate{itemize subitem}{--}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{section in toc}{\inserttocsectionnumber\hspace{.7em}\inserttocsection\par\vspace{.6em}}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{frametitle}{\vspace{5mm}\raggedright\insertframetitle\par
+  \ifx\insertframesubtitle\@empty\else{\normalfont\small\color{unipd-grey-dark}\insertframesubtitle\par}\fi}
+
+% page number with the thin red rule of the official guidelines
+\setbeamertemplate{footline}{\hspace*{10mm}%
+  \textcolor{unipd-red}{\rule[-3pt]{.6pt}{12pt}}\hspace{6pt}\insertframenumber
+  \hspace{1.4em}\insertshorttitle\ifx\insertshortauthor\@empty\else\ \textperiodcentered\ \insertshortauthor\fi
+  \vspace{4mm}}
+
+% extra line under the author: supervisor, session, ...
+\newcommand{\unipd@details}{}
+\newcommand{\titledetails}[1]{\renewcommand{\unipd@details}{#1}}
+
+\newcommand{\unipd@redslide}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \unipdpanel{current page.south west}{current page.north east}
+    #1
+  \end{tikzpicture}}
+\newcommand{\unipd@whitelogo}{\ifunipd@logo
+  \node[anchor=north west,inner sep=0] at ([shift={(10mm,-9mm)}]current page.north west)
+    {\unipdlogo[13mm]{white}};\fi}
+
+\setbeamertemplate{title page}{\unipd@redslide{%
+  \unipd@whitelogo
+  \node[anchor=west,inner sep=0,text width=.82\paperwidth,unipd text,align=flush left,text=white]
+    at ([shift={(10mm,1mm)}]current page.west)
+    {{\huge\inserttitle\par}\ifx\insertsubtitle\@empty\else\vspace{3mm}{\large\insertsubtitle\par}\fi};
+  \node[anchor=south west,inner sep=0,text width=.82\paperwidth,unipd text,align=flush left,text=white,font=\small]
+    at ([shift={(10mm,8mm)}]current page.south west)
+    {\textbf{\insertauthor}\par\insertinstitute\par
+     \ifx\unipd@details\@empty\else\unipd@details\par\fi\insertdate};}}
+% \titleframe, \closingframe{title}{text}, \focusframe{sentence}
+\newcommand{\titleframe}{\begin{frame}[plain,noframenumbering]\titlepage\end{frame}}
+\newcommand{\closingframe}[2]{\begin{frame}[plain,noframenumbering]\unipd@redslide{%
+  \unipd@whitelogo
+  \node[anchor=west,inner sep=0,text width=.82\paperwidth,unipd text,align=flush left,text=white,font=\huge]
+    at ([shift={(10mm,1mm)}]current page.west) {#1};
+  \node[anchor=south west,inner sep=0,text width=.82\paperwidth,unipd text,align=flush left,text=white,font=\small]
+    at ([shift={(10mm,8mm)}]current page.south west) {\hypersetup{urlcolor=white}#2};}\end{frame}}
+\newcommand{\focusframe}[1]{\begin{frame}[plain,noframenumbering]\unipd@redslide{%
+  \node[anchor=west,inner sep=0,text width=.8\paperwidth,unipd text,align=flush left,text=white,font=\huge]
+    at ([xshift=10mm]current page.west) {#1};}\end{frame}}
+\AtBeginSection{\ifunipd@sections\begin{frame}[plain,noframenumbering]\unipd@redslide{%
+  \node[anchor=west,inner sep=0,text width=.8\paperwidth,unipd text,align=flush left,text=white,font=\huge]
+    at ([xshift=10mm]current page.west) {\thesection\hspace{.7em}\insertsection};}\end{frame}\fi}
+\mode<all>
+\endinput

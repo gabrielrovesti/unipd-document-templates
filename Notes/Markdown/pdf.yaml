@@ -1,0 +1,7 @@
+# pandoc -d pdf.yaml notes.md
+to: typst
+template: template.typ
+output-file: notes.pdf
+pdf-engine: typst
+filters: [boxes.lua]
+toc: true

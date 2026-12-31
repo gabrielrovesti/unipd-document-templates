@@ -1,82 +1,39 @@
-\chapter{Introduzione}
+\chapter{Regressione lineare}
 
-\section{Contesto e Motivazione}
+\section{Il modello}
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.7\textwidth]{immagini/placeholder-figure.png}
-    \caption{Esempio di figura con didascalia.}
-    \label{fig:esempio-figura}
-\end{figure}
+Dati $n$ punti $(x_i, y_i)$, cerchiamo la retta che minimizza la somma dei quadrati
+degli scarti. Il criterio risale a Legendre e Gauss~\cite{stigler1981}.
 
-In questa sezione viene introdotto il contesto generale e la motivazione del lavoro. Il riferimento a una figura può essere fatto così: Figura~\ref{fig:esempio-figura}.
+\begin{definition}[Minimi quadrati]
+  Lo stimatore dei minimi quadrati è il vettore $\hat\beta$ che risolve
+  \begin{equation}
+    \hat\beta = \operatorname*{arg\,min}_{\beta \in \mathbb{R}^p} \lVert y - X\beta \rVert^2.
+    \label{eq:ols}
+  \end{equation}
+\end{definition}
 
-\subsection{Stato dell'Arte}
-Lo stato dell'arte rappresenta una panoramica sulle conoscenze attuali e sugli sviluppi recenti nel campo oggetto di studio. È possibile evidenziare punti di interesse utilizzando \textcolor{unipd-red}{colori} o \textbf{grassetto}.
+Se $X$ ha rango pieno, la soluzione di~\eqref{eq:ols} è unica.
 
-\subsubsection{Sottosezione con Formule}
-È possibile inserire formule matematiche nel testo $E = mc^2$ o in display:
+\begin{theorem}[Equazioni normali]
+  Se $X^\top X$ è invertibile, allora $\hat\beta = (X^\top X)^{-1} X^\top y$.
+\end{theorem}
 
-\begin{equation}
-    f(x) = \int_{-\infty}^{\infty} \hat{f}(\xi) e^{2\pi i \xi x} d\xi
-    \label{eq:esempio-formula}
-\end{equation}
+\begin{example}
+  Con i punti $(0,1)$, $(1,3)$ e $(2,5)$ la retta è $y = 2x + 1$ e gli scarti sono nulli.
+\end{example}
 
-La formula~\ref{eq:esempio-formula} mostra un esempio di trasformata di Fourier inversa.
+\begin{warning}[Condizionamento]
+  Non invertire $X^\top X$ al calcolatore: usa una fattorizzazione QR.
+\end{warning}
 
-\paragraph{Paragrafo con Elenco}
-È possibile creare elenchi numerati o puntati:
+\section{Implementazione}
 
-\begin{itemize}
-    \item Primo elemento dell'elenco puntato
-    \item Secondo elemento con \textit{testo in corsivo}
-    \item Terzo elemento con riferimento all'equazione~\ref{eq:esempio-formula}
-\end{itemize}
+\begin{lstlisting}[language=Python]
+import numpy as np
 
-\subparagraph{Sottoparagrafo con Tabella}
-Le tabelle possono essere formattate in modo professionale:
-
-\begin{table}[htbp]
-    \centering
-    \caption{Esempio di tabella.}
-    \label{tab:esempio-tabella}
-    \begin{tabular}{lcr}
-        \toprule
-        \textbf{Intestazione 1} & \textbf{Intestazione 2} & \textbf{Intestazione 3} \\
-        \midrule
-        Valore 1 & Valore 2 & Valore 3 \\
-        Valore 4 & Valore 5 & Valore 6 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-\section{Esempio di Codice}
-È possibile includere blocchi di codice formattati:
-
-\begin{lstlisting}[language=Python, caption=Esempio di codice Python]
-def calcola_fibonacci(n):
-    """Calcola l'n-esimo numero di Fibonacci."""
-    if n <= 1:
-        return n
-    else:
-        return calcola_fibonacci(n-1) + calcola_fibonacci(n-2)
-        
-# Test della funzione
-for i in range(10):
-    print(f"Fibonacci({i}) = {calcola_fibonacci(i)}")
+def ols(X, y):
+    # Minimi quadrati tramite fattorizzazione QR
+    Q, R = np.linalg.qr(X)
+    return np.linalg.solve(R, Q.T @ y)
 \end{lstlisting}
-
-\section{Citazioni e Riferimenti}
-È possibile utilizzare citazioni nel testo \cite{riferimento1} e creare una bibliografia completa a fine documento. Per citazioni più estese:
-
-\begin{quote}
-    ``Le citazioni estese possono essere formattate in questo modo, utilizzando l'ambiente quote. È possibile aggiungere l'autore della citazione a fine paragrafo.''
-    \begin{flushright}
-        --- Autore della Citazione
-    \end{flushright}
-\end{quote}
-
-\epigraph{È anche possibile utilizzare l'ambiente epigraph per inserire citazioni all'inizio di capitoli o sezioni.}{--- Autore dell'Epigrafe}
-
-\section{Note e Conclusioni}
-Questa sezione può contenere note conclusive o riassuntive del capitolo. È possibile anche inserire note a piè di pagina\footnote{Esempio di nota a piè di pagina.}.

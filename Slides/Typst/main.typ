@@ -1,65 +1,62 @@
-#import "@preview/touying:0.7.4": *
+#import "@preview/touying:0.8.1": *
 #import "unipd-slides.typ": *
 
 #show: unipd-theme.with(
-  aspect-ratio: "16-9",
-  institution: "Università degli Studi di Padova",
-  department: "Dipartimento di Matematica «Tullio Levi-Civita»",
+  aspect-ratio: "16-9", // oppure "4-3"
   lang: "it",
   config-info(
-    title: [Titolo della Presentazione],
-    subtitle: [Un sottotitolo esplicativo],
+    title: [Titolo della presentazione],
+    short-title: [Titolo breve],
+    subtitle: [Sottotitolo facoltativo],
     author: [Nome Cognome],
-    date: datetime.today(),
+    institution: [Dipartimento di Matematica «Tullio Levi-Civita»],
+    date: [15 gennaio 2027],
   ),
 )
 
-#unipd-title-slide(
-  title: [Titolo della Presentazione],
-  subtitle: [Un sottotitolo esplicativo, se serve],
-  authors: [Nome Cognome — Relatore: Prof. Nome Cognome],
-  date: [10 luglio 2026],
-  department: "Dipartimento di Matematica «Tullio Levi-Civita»",
-  // logo-path: "images/unipd-logo.png", // decommentare quando disponibile
-)
-
-= Introduzione
+#title-slide()
 
 == Indice
 
-#outline(title: none, indent: 1em)
+#components.adaptive-columns(outline(title: none, depth: 1))
 
-== Contesto e motivazioni
+= Contesto
 
-Il problema che affrontiamo nasce da tre osservazioni principali:
+== Una slide, un’idea
 
-- Prima osservazione, con dettaglio a supporto
-- Seconda osservazione #pause
-- Terza osservazione, che emerge solo dopo le prime due
+- Il titolo dice la conclusione, non l’argomento
+- Tre punti al massimo #pause
+- Questo compare al secondo clic
 
 #pause
 
-Questo apre naturalmente alla domanda di ricerca centrale del lavoro.
+#note[Usa `#pause` tra un passaggio e l’altro.]
 
-== Layout a due colonne
+== Due colonne
 
 #slide(composer: (1fr, 1fr))[
-  *Colonna sinistra*
+  *Prima*
 
-  - Punto uno
-  - Punto due
-  - Punto tre
+  - Quattro rossi diversi
+  - Sigillo del 2006
 ][
-  *Colonna destra*
+  *Dopo*
 
-  #unipd-rule(width: 60%)
-
-  Testo di supporto, immagine o diagramma possono andare qui.
+  - Un solo rosso, `#B20E10`
+  - Logo del 2026
 ]
 
-= Metodo
+= Contenuti
 
-== Frammento di codice
+== Formule e riquadri
+
+#definition(title: "Minimi quadrati")[
+  $ hat(beta) = op("arg min", limits: #true)_beta norm(y - X beta)^2 $
+]
+
+#warning[Una formula per slide è già tanto.]
+
+== Codice
 
 ```python
 def fibonacci(n: int) -> int:
@@ -69,31 +66,18 @@ def fibonacci(n: int) -> int:
     return a
 ```
 
-== Tabella
+== Tabelle
 
 #align(center, table(
-  columns: 3,
-  stroke: 0.5pt + unipd-colors.border,
-  [*Metodo*], [*Accuratezza*], [*Tempo (s)*],
-  [Baseline], [0.71], [12.4],
-  [Proposto], [0.88], [9.1],
+  columns: 3, align: (left, right, right),
+  table.header[Metodo][Accuratezza][Tempo (s)],
+  [Riferimento], [0,71], [12,4],
+  [*Proposto*], [*0,88*], [*9,1*],
 ))
 
-= Risultati
+#focus-slide[La frase che il pubblico deve ricordare.]
 
-== Evidenze principali
-
-#uncover("2-")[Il metodo proposto migliora l'accuratezza del *17%* rispetto alla baseline.]
-
-#pause
-
-#uncover("3-")[Il guadagno è più marcato nel regime a bassi dati (< 100 campioni).]
-
-#unipd-focus-slide[
-  Domande?
+#closing-slide[
+  Nome Cognome \
+  #link("mailto:nome.cognome@studenti.unipd.it")
 ]
-
-#unipd-closing-slide(
-  title: [Grazie per l'attenzione],
-  contact: [nome.cognome\@studenti.unipd.it],
-)
