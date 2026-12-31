@@ -1,0 +1,41 @@
+\chapter{Metodo}
+\label{cap:metodo}
+
+\section{Modello}
+
+La trasformata di Fourier inversa è
+\begin{equation}
+  f(x) = \int_{-\infty}^{\infty} \hat f(\xi)\, e^{2\pi i \xi x}\, d\xi.
+  \label{eq:fourier}
+\end{equation}
+L’equazione~\eqref{eq:fourier} è numerata all’interno del capitolo.
+
+\begin{definition}[Funzione integrabile]
+  Una funzione misurabile $f$ è integrabile se $\int \lvert f\rvert\, d\mu < \infty$.
+\end{definition}
+
+\section{Risultati}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Statistiche principali (valori di esempio).}
+  \label{tab:stat}
+  \begin{tabular}{lrrr}
+    \toprule
+    Parametro & Minimo & Massimo & Media \\
+    \midrule
+    A & 10,5 & 45,2 & 27,8 \\
+    B & 0,12 & 0,89 & 0,54 \\
+    C & 42 & 128 & 86 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.85\textwidth]{schema}
+  \caption{Fasi del lavoro.}
+  \label{fig:schema}
+\end{figure}
+
+La tabella~\ref{tab:stat} riporta i dati e la figura~\ref{fig:schema} riassume il procedimento.

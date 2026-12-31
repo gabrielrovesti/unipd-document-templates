@@ -1,0 +1,59 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[english,italian]{babel} % l'ultima lingua è quella del documento
+\usepackage{unipd}
+\geometry{margin=24mm}
+
+\title{Misura dell’accelerazione di gravità}
+\subtitle{Relazione di laboratorio}
+\author{Nome Cognome (1234567), Nome Cognome (7654321)}
+\date{15 gennaio 2027}
+\course{\textbf{Fisica sperimentale}}
+\department{Dipartimento di Fisica e Astronomia «Galileo Galilei»}
+
+\begin{document}
+\unipdmasthead
+
+\begin{summary}
+  Descrivi in poche righe che cosa hai misurato, come e con quale risultato.
+  I numeri di questo esempio sono inventati.
+\end{summary}
+
+\section{Obiettivo}
+Stimare $g$ dal periodo di un pendolo semplice di lunghezza $\ell$, usando
+\begin{equation}
+  T = 2\pi\sqrt{\frac{\ell}{g}} \quad\Longrightarrow\quad g = \frac{4\pi^2\ell}{T^2}.
+  \label{eq:g}
+\end{equation}
+
+\section{Procedimento}
+\begin{enumerate}
+  \item Misurare la lunghezza del filo.
+  \item Cronometrare 20 oscillazioni, per ridurre l’errore di reazione.
+  \item Ripetere per ogni lunghezza e applicare la~\eqref{eq:g}.
+\end{enumerate}
+
+\begin{warning}
+  Mantieni l’ampiezza sotto i 10°, altrimenti la formula non vale.
+\end{warning}
+
+\section{Risultati}
+\begin{table}[htbp]
+  \centering
+  \caption{Valori di $g$ per tre lunghezze (dati di esempio).}
+  \label{tab:g}
+  \begin{tabular}{rrrr}
+    \toprule
+    $\ell$ (m) & $T$ (s) & $g$ (m/s\textsuperscript{2}) & $\sigma_g$ (m/s\textsuperscript{2}) \\
+    \midrule
+    0,500 & 1,42 & 9,79 & 0,07 \\
+    0,750 & 1,74 & 9,78 & 0,06 \\
+    1,000 & 2,01 & 9,77 & 0,05 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+I valori in tabella~\ref{tab:g} sono compatibili tra loro entro l’incertezza.
+
+\section{Conclusioni}
+Confronta il risultato con il valore atteso e discuti gli errori sistematici.
+\end{document}
