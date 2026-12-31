@@ -60,7 +60,7 @@ files in [`brand/fonts`](brand/fonts) or pass `--font-path`; without it headings
 Uniweb asks for **PDF/A**.
 
 - **Typst:** `typst compile --pdf-standard a-2b main.typ`.
-- **LaTeX:** the template does it by itself with pdfLaTeX or XeLaTeX and a recent TeX Live. LuaLaTeX,
+- **LaTeX:** the template does it by itself with pdfLaTeX or XeLaTeX and TeX Live 2025 or later. LuaLaTeX,
   Tectonic and old versions still give you a PDF, but not a valid PDF/A.
 - **Word:** *Save as PDF*, then *Options*, then *PDF/A compliant*.
 

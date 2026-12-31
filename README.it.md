@@ -60,7 +60,7 @@ in [`brand/fonts`](brand/fonts) o passa `--font-path`; altrimenti i titoli escon
 Uniweb chiede un **PDF/A**.
 
 - **Typst:** `typst compile --pdf-standard a-2b main.typ`.
-- **LaTeX:** il modello lo produce da solo con pdfLaTeX o XeLaTeX e una TeX Live recente. Con
+- **LaTeX:** il modello lo produce da solo con pdfLaTeX o XeLaTeX e TeX Live 2025 o successiva. Con
   LuaLaTeX, Tectonic e le versioni vecchie il PDF esce, ma non è un PDF/A valido.
 - **Word:** *Salva come PDF*, poi *Opzioni*, poi *Conforme a PDF/A*.
 
