@@ -1,0 +1,21 @@
+build/
+__pycache__/
+.venv/
+# LaTeX and Quarto leftovers
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.vrb
+_output/
+.quarto/
+*_files/
