@@ -31,7 +31,14 @@ def check(path):
     if not known:
         return None
     heading, body = known
-    spans = [s for page in pymupdf.open(path) for b in page.get_text("dict")["blocks"] for l in b.get("lines", []) for s in l["spans"]]
+    # whole lines: some engines split a heading into several spans
+    spans = []
+    for page in pymupdf.open(path):
+        for block in page.get_text("dict")["blocks"]:
+            for line in block.get("lines", []):
+                main = max(line["spans"], key=lambda s: len(s["text"]))
+                text = " ".join("".join(s["text"] for s in line["spans"]).split())
+                spans.append({**main, "text": text})
     # the largest match is the heading itself, not its line in the contents
     found = max((s for s in spans if heading in s["text"]), key=lambda s: s["size"], default=None)
     text = next((s for s in spans if body in s["text"]), None)

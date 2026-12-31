@@ -130,15 +130,16 @@
 \newcommand{\unipduniversity}{\unipd@tr{Università degli Studi di Padova}{University of Padua}}
 
 % ------------------------------------------------- headings and captions ---
-\ifdef{\chapter}{%
+% \ifundef, not \ifdef: some packages leave \chapter defined as \relax in article
+\ifundef{\chapter}{}{%
   \titleformat{\chapter}[display]
     {\unipdsans\raggedright}
     {\normalsize\color{unipd-grey}\chaptertitlename\ \thechapter}{4pt}
     {\Huge\bfseries\color{unipd-red}}
   \titlespacing*{\chapter}{0pt}{0pt}{28pt}
-}{}
+}
 % the top level of the document is red, the next one is not
-\ifdef{\chapter}{\colorlet{unipd-section}{unipd-ink}}{\colorlet{unipd-section}{unipd-red}}
+\ifundef{\chapter}{\colorlet{unipd-section}{unipd-red}}{\colorlet{unipd-section}{unipd-ink}}
 \titleformat{\section}{\unipdsans\Large\bfseries\color{unipd-section}\raggedright}{\thesection}{.7em}{}
 \titleformat{\subsection}{\unipdsans\large\bfseries\raggedright}{\thesubsection}{.7em}{}
 \titleformat{\subsubsection}{\unipdsans\normalsize\bfseries\color{unipd-grey-dark}\raggedright}{\thesubsubsection}{.7em}{}
