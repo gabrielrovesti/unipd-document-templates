@@ -38,6 +38,7 @@
 % Libertinus for text and maths, Inter for headings. Both ship with TeX Live
 % and MiKTeX. Without Inter the headings fall back to Libertinus Sans.
 \ifunipd@beamer\else
+  \ifPDFTeX\RequirePackage{amssymb}\fi % \mathbb; the other engines have it in unicode-math
   \RequirePackage{libertinus}
 \fi
 \IfFileExists{inter.sty}{%

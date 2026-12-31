@@ -96,7 +96,10 @@ def main():
             print({True: "ok     ", False: "FAILED ", None: "skipped"}[ok], name, "" if ok else f"({log})" if ok is None else "")
             if ok is False or (ok is None and args.strict):
                 failed = True
-                tail = [l for l in log.splitlines() if l.strip()][-25:]
+                lines = [l for l in log.splitlines() if l.strip()]
+                # TeX errors start with "!" and are followed by the offending line
+                errors = [x for i, l in enumerate(lines) if l.startswith("!") for x in lines[i:i + 5]]
+                tail = errors[:25] or lines[-25:]
                 print("\n".join("    " + l for l in tail))
                 if os.environ.get("GITHUB_ACTIONS"):
                     print(f"::error title={name}::" + "%0A".join(tail)[-3000:])

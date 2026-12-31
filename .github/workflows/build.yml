@@ -14,7 +14,7 @@ jobs:
     name: brand in sync
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 tools/sync.py --check
       - name: Office templates can be regenerated
         run: |
@@ -26,7 +26,7 @@ jobs:
     name: Typst and Markdown
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: typst-community/setup-typst@v4
         with: { typst-version: "0.15.1" }
       - name: Install pandoc
@@ -45,7 +45,7 @@ jobs:
       fail-fast: false
       matrix: { engine: [pdf, xe, lua] }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 tools/build.py --strict --engine ${{ matrix.engine }} latex
       - uses: actions/upload-artifact@v4
         with: { name: "pdf-latex-${{ matrix.engine }}", path: build/*.pdf }
@@ -54,7 +54,7 @@ jobs:
     name: Marp
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: npm install --global @marp-team/marp-cli
       - run: python3 tools/build.py --strict marp
       - uses: actions/upload-artifact@v4
@@ -68,7 +68,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with: { pattern: "pdf-*", path: pdf }
       - name: Replace the "examples" release
