@@ -18,7 +18,7 @@
 
 section {
   width: 1280px; height: 720px; padding: 118px 68px 80px;
-  display: block; background: #fff; color: var(--unipd-ink);
+  display: block; align-content: start; background: #fff; color: var(--unipd-ink);
   font-family: Inter, Arial, sans-serif; font-size: 28px; line-height: 1.45;
 }
 section h1, section h2 {
@@ -34,7 +34,7 @@ section code { font-family: "DejaVu Sans Mono", Consolas, monospace; background:
 section pre { background: var(--unipd-grey-tint); border: 0; border-left: 3px solid var(--unipd-grey-line); border-radius: 0; padding: 0.9em 1.1em; font-size: 22px; }
 section blockquote { margin: 0.8em 0; padding: 0.6em 1em; border-left: 4px solid var(--unipd-red); background: var(--unipd-grey-tint); color: var(--unipd-ink); }
 section table { display: table; width: auto; margin: 0 auto; border-collapse: collapse; border-top: 2px solid var(--unipd-red); border-bottom: 1.5px solid var(--unipd-red); }
-section table tr, section table th { background: none; }
+section table :is(tr, th, td), section table tr:nth-child(2n) { background: none; }
 section table th { border: 0; border-bottom: 1.5px solid var(--unipd-red); font-weight: 600; }
 section table td { border: 0; border-bottom: 1px solid var(--unipd-grey-line); }
 section table :is(th, td) { padding: 0.4em 1em; }
@@ -51,10 +51,7 @@ section .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
 section:is(.title, .section, .focus) {
   padding: 64px 68px; color: #fff;
   background:
-    radial-gradient(circle at 1108px 446px, transparent 225px, #fff3 226px, transparent 227.5px),
-    radial-gradient(circle at 1108px 446px, transparent 429px, #fff3 430px, transparent 431.5px),
-    linear-gradient(#fff3, #fff3) 1108px 0 / 1px 100% no-repeat,
-    linear-gradient(#fff3, #fff3) 0 671px / 100% 1px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' fill='none' stroke='%23fff' stroke-opacity='.2' stroke-width='1.2'%3E%3Ccircle cx='984' cy='446' r='538'/%3E%3Ccircle cx='984' cy='446' r='430'/%3E%3Ccircle cx='984' cy='446' r='226'/%3E%3Cpath d='M758 16V720M984 16V720M1210 16V720M0 16H1280M0 672H1280'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
     linear-gradient(115deg, var(--unipd-red), var(--unipd-red-dark));
 }
 section:is(.title, .section, .focus)::after, section:is(.title, .section, .focus) footer { display: none; }

@@ -43,6 +43,8 @@
 \fi
 \IfFileExists{inter.sty}{%
   \RequirePackage{inter}%
+  % under pdfLaTeX inter also becomes the text font: put the serif back
+  \ifunipd@beamer\else\renewcommand{\familydefault}{\rmdefault}\fi
   \ifPDFTeX\newcommand{\unipdsans}{\fontfamily{Inter-TLF}\selectfont}%
   \else\newfontfamily{\unipdsans}{Inter}[Ligatures=TeX,Extension=.otf,UprightFont=*-Regular,%
     BoldFont=*-SemiBold,ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic]\fi
