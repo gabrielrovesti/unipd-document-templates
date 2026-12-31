@@ -1,5 +1,7 @@
 # UniPD document templates
 
+[Italiano](README.it.md) · **English**
+
 Templates for notes, theses, reports, slides, posters and exams in the **2026 visual
 identity of the University of Padua**, for Typst, LaTeX, Word, PowerPoint, Markdown and Quarto.
 
@@ -105,7 +107,8 @@ say to use it whole, undistorted, in its own colours, at least 12 mm high and wi
 around it. These templates follow them, and the Typst and LaTeX ones refuse smaller sizes.
 
 **This repository cannot give you permission to use the logo.** The files come from unipd.it and are
-included for convenience; the project has no agreement with the university. The published
+included for convenience; the project has no agreement with the university, whose
+[legal notes](https://www.unipd.it/note-legali) ask for prior consent to reproduce the site's contents. The published
 [rules on granting the logo](https://www.unipd.it/patrocini-uso-logo) concern events and external
 initiatives, and say nothing specific about notes or theses. You are responsible for your own use:
 if in doubt, ask your department or the Communication Office (cerimoniale@unipd.it), or turn the
@@ -136,5 +139,5 @@ Worth a look if these do not fit:
 
 ## Licence
 
-Code and templates: [MIT](LICENSE). Inter: [SIL Open Font License](brand/fonts/Inter-OFL.txt).
-University logo: all rights reserved to the University of Padua.
+Code and templates: [MIT](LICENSE). The logo, the Inter typeface and some archived files have other
+owners and terms: [NOTICE.md](NOTICE.md) lists them.
