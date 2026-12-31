@@ -1,0 +1,82 @@
+name: build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  brand:
+    name: brand in sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/sync.py --check
+      - name: Office templates can be regenerated
+        run: |
+          pip install -r tools/requirements.txt
+          python3 tools/build_office.py
+          python3 Plots/example.py
+
+  typst:
+    name: Typst and Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: typst-community/setup-typst@v4
+        with: { typst-version: "0.15.1" }
+      - name: Install pandoc
+        run: |
+          curl -fsSL -o pandoc.deb https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-1-amd64.deb
+          sudo dpkg -i pandoc.deb
+      - run: python3 tools/build.py --strict typst markdown
+      - uses: actions/upload-artifact@v4
+        with: { name: pdf-typst, path: build/*.pdf }
+
+  latex:
+    name: LaTeX (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    strategy:
+      fail-fast: false
+      matrix: { engine: [pdf, xe, lua] }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build.py --strict --engine ${{ matrix.engine }} latex
+      - uses: actions/upload-artifact@v4
+        with: { name: "pdf-latex-${{ matrix.engine }}", path: build/*.pdf }
+
+  marp:
+    name: Marp
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --global @marp-team/marp-cli
+      - run: python3 tools/build.py --strict marp
+      - uses: actions/upload-artifact@v4
+        with: { name: pdf-marp, path: build/*.pdf }
+
+  release:
+    name: publish PDFs
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [brand, typst, latex, marp]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "pdf-*", path: pdf }
+      - name: Replace the "examples" release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir out
+          cp pdf/pdf-typst/*.pdf pdf/pdf-latex-pdf/*.pdf pdf/pdf-marp/*.pdf out/
+          cp Notes/Word/*.docx Report/Word/*.docx Thesis/Word/*.docx Slides/PowerPoint/*.pptx Poster/PowerPoint/*.pptx out/
+          gh release view examples >/dev/null 2>&1 || gh release create examples --title "Compiled examples" \
+            --notes "Example output of every template, rebuilt from main at each push."
+          gh release upload examples out/* --clobber
