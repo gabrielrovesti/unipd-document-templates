@@ -1,9 +1,10 @@
 % PDF/A-2b, il formato chiesto da Uniweb. Deve restare prima di \documentclass.
 % Usa pdfLaTeX o XeLaTeX: con LuaLaTeX il file non supera la validazione.
 % Le distribuzioni vecchie e Tectonic ignorano la riga e producono un PDF normale.
-% Per una tesi in inglese: lang=en.
+% Per una tesi in inglese: lang=en. tagging=off è necessario: i tag sono ancora incompatibili
+% con i pacchetti che danno lo stile a titoli e didascalie.
 \ifdefined\DocumentMetadata
-  \DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7, lang=it}
+  \DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7, lang=it, tagging=off}
 \fi
 
 % Per la stampa fronte-retro: twoside,openright al posto di oneside.

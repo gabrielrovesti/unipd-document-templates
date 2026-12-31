@@ -51,13 +51,19 @@ jobs:
         with: { name: "pdf-latex-${{ matrix.engine }}", path: build/*.pdf }
 
   pdfa:
-    name: thesis is PDF/A
+    name: PDF/A and style
     needs: [typst, latex]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with: { pattern: "pdf-*", path: pdf }
+      - name: Headings and text use the right fonts
+        run: |
+          pip install pymupdf
+          python3 tools/check_style.py pdf/*/*.pdf
       - name: Validate with veraPDF
+        if: always()
         run: |
           status=0
           # not LuaLaTeX: its output fails rule 6.2.11.5 (glyph widths), as the README says
