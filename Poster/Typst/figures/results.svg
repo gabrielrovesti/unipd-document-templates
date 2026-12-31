@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="432pt" height="158.4pt" viewBox="0 0 432 158.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 158.4 
+L 432 158.4 
+L 432 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 58.64524 155.39976 
+L 428.99976 155.39976 
+L 428.99976 23.65649 
+L 58.64524 23.65649 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="ytick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m1aa37197ea" d="M 0 0 
+L -3.5 0 
+" style="stroke: #d2d2d1; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1aa37197ea" x="58.64524" y="135.592205" style="fill: #d2d2d1; stroke: #d2d2d1; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Inter', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4a4a49" x="51.64524" y="139.95158" transform="rotate(-0 51.64524 139.95158)">Riferimento</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m1aa37197ea" x="58.64524" y="89.528125" style="fill: #d2d2d1; stroke: #d2d2d1; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Inter', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4a4a49" x="51.64524" y="93.8875" transform="rotate(-0 51.64524 93.8875)">Senza filtro</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m1aa37197ea" x="58.64524" y="43.464045" style="fill: #d2d2d1; stroke: #d2d2d1; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Inter', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4a4a49" x="51.64524" y="47.82342" transform="rotate(-0 51.64524 47.82342)">Proposto</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 58.64524 149.41143 
+L 321.596949 149.41143 
+L 321.596949 121.772981 
+L 58.64524 121.772981 
+z
+" clip-path="url(#pf3ba818789)" style="fill: #d2d2d1"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 58.64524 103.347349 
+L 351.225311 103.347349 
+L 351.225311 75.708901 
+L 58.64524 75.708901 
+z
+" clip-path="url(#pf3ba818789)" style="fill: #d2d2d1"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 58.64524 57.283269 
+L 384.557218 57.283269 
+L 384.557218 29.64482 
+L 58.64524 29.64482 
+z
+" clip-path="url(#pf3ba818789)" style="fill: #b20e10"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 58.64524 155.39976 
+L 58.64524 23.65649 
+" style="fill: none; stroke: #d2d2d1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'Inter', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1d" x="325.596949" y="138.866131" transform="rotate(-0 325.596949 138.866131)">0,71</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'Inter', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1d" x="355.225311" y="92.802051" transform="rotate(-0 355.225311 92.802051)">0,79</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'Inter', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1d" x="388.557218" y="46.73797" transform="rotate(-0 388.557218 46.73797)">0,88</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1d" x="58.64524" y="13.65649" transform="rotate(-0 58.64524 13.65649)">Accuratezza per metodo</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf3ba818789">
+   <rect x="58.64524" y="23.65649" width="370.35452" height="131.74327"/>
+  </clipPath>
+ </defs>
+</svg>
